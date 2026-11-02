@@ -1,0 +1,17 @@
+{
+  "name": "Wordsteps",
+  "short_name": "Wordsteps",
+  "description": "A word guessing game in Dutch and English.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
