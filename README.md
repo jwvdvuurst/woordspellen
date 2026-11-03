@@ -24,7 +24,7 @@ The included GitHub Actions workflow tests and builds the app on pushes to `main
 
 ## Word lists
 
-The Dutch and English lists in `src/words.ts` are curated starter lists, not comprehensive dictionaries. Each language has at least 50 unique entries at every length from 3 to 7; some lengths have more. Common plurals and inflected forms are included. Guesses must match an entry in the selected list. To add or replace words, edit the corresponding language list. The app automatically offers word lengths that are present in that list.
+The English list in `src/words.ts` is a curated starter list. The Dutch list combines its starter words with entries from the [OpenTaal Dutch wordlist](https://github.com/OpenTaal/opentaal-wordlist/blob/master/wordlist.txt), version 2.20.23 (2023-03-10). Dutch entries are lowercased, deduplicated, restricted to letters only, and limited to 3–7 letters; entries containing digits, spaces, or punctuation are excluded. OpenTaal is credited under the terms in [`public/LICENSE-OpenTaal.txt`](./public/LICENSE-OpenTaal.txt), which is included in the deployed site. Each language has at least 50 unique entries at every length from 3 to 7. Guesses must match an entry in the selected list. The app automatically offers word lengths that are present in that list.
 
 ## How to play
 

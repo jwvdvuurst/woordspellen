@@ -1,3 +1,5 @@
+import { opentaalDutchWords } from "./dutchWords";
+
 export type Language = "en" | "nl";
 
 export const languageNames: Record<Language, string> = {
@@ -287,5 +289,5 @@ const rawWordLists: Record<Language, string[]> = {
 
 export const wordLists: Record<Language, string[]> = {
   en: [...new Set(rawWordLists.en)],
-  nl: [...new Set(rawWordLists.nl)],
+  nl: [...new Set([...rawWordLists.nl, ...opentaalDutchWords])],
 };

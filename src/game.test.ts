@@ -14,9 +14,23 @@ describe("word game", () => {
 
   it("contains only normalized alphabetic entries", () => {
     for (const words of Object.values(wordLists)) {
-      expect(words.every((word) => /^[a-z]+$/.test(word))).toBe(true);
+      expect(words.every((word) => /^\p{L}+$/u.test(word))).toBe(true);
+      expect(words.every((word) => word === word.toLowerCase())).toBe(true);
       expect(new Set(words).size).toBe(words.length);
     }
+  });
+
+  it("limits Dutch corpus entries to the supported 3-to-7 letter range", () => {
+    expect(wordLists.nl.length).toBeGreaterThan(50_000);
+    expect(wordLists.nl.every((word) => /^[a-z]+$/.test(word))).toBe(true);
+    expect(wordLists.nl.every((word) => word.length >= 3 && word.length <= 7)).toBe(true);
+    expect(
+      wordLists.nl.some((word) =>
+        /^(?=[mdclxvi])m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})$/.test(
+          word,
+        ),
+      ),
+    ).toBe(false);
   });
 
   it("has at least 50 words for each supported length in both languages", () => {
